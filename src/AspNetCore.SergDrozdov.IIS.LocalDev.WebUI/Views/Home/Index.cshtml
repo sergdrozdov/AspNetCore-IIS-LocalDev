@@ -1,0 +1,206 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<div>
+    <h2>About</h2>
+    <p>This project demonstrates how to set up a <strong>local development environment</strong> for ASP.NET Core applications using IIS as the web server.</p>
+
+    <p>
+        A ready-to-use ASP.NET Core boilerplate for developing and testing ASP.NET Core applications directly under IIS — <strong><em>no need to publish</em></strong> every time.
+        <br/>
+        Just build and refresh your browser.
+    </p>
+
+    <h2>💡 Key feature</h2>
+
+    <p>
+        This project solves common development pain point when working with local IIS:
+    </p>
+    <blockquote>
+<code>Could not copy "obj\Debug\net9.0\\[project].dll" to
+"bin\Debug\net9.0\\[project].dll". The process cannot access the file 'bin\Debug\net9.0\\[project].dll'
+because it is being used by another process. The file is locked by: "IIS Worker Process (18128)"
+</code>
+    </blockquote>
+
+    <p>
+        ❌ This happens when IIS locks binaries during development, blocking rebuilds.
+    </p>
+    
+    <p>
+        ✔ The project provides a simple and reliable setup that lets you build, refresh, and instantly see your code changes — directly under IIS.
+        No publish step. No restarts. Just code → build → refresh browser.
+        <br />
+        All based on standard tools, no custom scripts or hacks.
+    </p>
+
+    <p>
+        This project is based on my own research and experimentation.
+        A small, practical solution that lets you build, refresh, and instantly see your code changes — directly on local IIS.
+        Created to help developers simplify and speed up their local IIS development workflow.
+    </p>
+
+    <h2>⚙️ Environment Setup</h2>
+    <strong>Key prerequisites and features:</strong>
+    <ol>
+        <li>IIS installed and configured on your local machine.</li>
+        <li>ASP.NET Core Hosting Bundle installed to enable IIS to host ASP.NET Core applications.</li>
+        <li>Project configured to build directly into the IIS web root directory to facilitate easy testing and deployment.</li>
+    </ol>
+    <strong>Configuration highlights:</strong>
+    <ol>
+        <li><code>web.config</code> set up for ASP.NET Core hosting.</li>
+        <li>IIS launch profile in <code>launchSettings.json</code>.</li>
+        <li><code>app_offline.htm</code> created during build to avoid file locks.</li>
+    </ol>
+        
+    <h2>🛠️ Project Setup</h2>
+    <ul>
+        <li>
+            Configure web.config, launchSettings.json, and the .csproj file.
+        </li>
+        <li>
+            Add MSBuild targets to create and remove app_offline.htm during builds, ensuring IIS can overwrite files safely.
+        </li>
+    </ul>
+
+    <strong>Create web.config or edit existing one</strong>
+<p>
+<code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;<br />
+&lt;configuration&gt;<br />
+&nbsp; &nbsp; &lt;location path=&quot;.&quot; inheritInChildApplications=&quot;false&quot;&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;system.webServer&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;handlers&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;add name=&quot;aspNetCore&quot; path=&quot;*&quot; verb=&quot;*&quot; modules=&quot;AspNetCoreModuleV2&quot; resourceType=&quot;Unspecified&quot; /&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/handlers&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;aspNetCore processPath=&quot;bin\Debug\net9.0\AspNetCore.SergDrozdov.IIS.LocalDev.WebUI.exe&quot; arguments=&quot;&quot; stdoutLogEnabled=&quot;false&quot; hostingModel=&quot;InProcess&quot;&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;environmentVariables&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;environmentVariable name=&quot;ASPNETCORE_ENVIRONMENT&quot; value=&quot;Development&quot; /&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/environmentVariables&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/aspNetCore&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/system.webServer&gt;<br />
+&nbsp; &nbsp; &lt;/location&gt;<br />
+&lt;/configuration&gt;</code>
+</p>
+
+    <strong>Edit launchSettings.json</strong>
+
+    <p>
+<code>
+{<br />
+&nbsp; &quot;$schema&quot;: &quot;https://json.schemastore.org/launchsettings.json&quot;,<br />
+&nbsp; &quot;profiles&quot;: {<br />
+&nbsp; &nbsp; &quot;http&quot;: {<br />
+&nbsp; &nbsp; &nbsp; &quot;commandName&quot;: &quot;Project&quot;,<br />
+&nbsp; &nbsp; &nbsp; &quot;launchBrowser&quot;: true,<br />
+&nbsp; &nbsp; &nbsp; &quot;environmentVariables&quot;: {<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;<br />
+&nbsp; &nbsp; &nbsp; },<br />
+&nbsp; &nbsp; &nbsp; &quot;dotnetRunMessages&quot;: true,<br />
+&nbsp; &nbsp; &nbsp; &quot;applicationUrl&quot;: &quot;http://localhost:5050&quot;<br />
+&nbsp; &nbsp; },<br />
+&nbsp; &nbsp; &quot;https&quot;: {<br />
+&nbsp; &nbsp; &nbsp; &quot;commandName&quot;: &quot;Project&quot;,<br />
+&nbsp; &nbsp; &nbsp; &quot;launchBrowser&quot;: true,<br />
+&nbsp; &nbsp; &nbsp; &quot;environmentVariables&quot;: {<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;<br />
+&nbsp; &nbsp; &nbsp; },<br />
+&nbsp; &nbsp; &nbsp; &quot;dotnetRunMessages&quot;: true,<br />
+&nbsp; &nbsp; &nbsp; &quot;applicationUrl&quot;: &quot;https://localhost:7070;http://localhost:5050&quot;<br />
+&nbsp; &nbsp; },<br />
+&nbsp; &nbsp; &quot;Container (Dockerfile)&quot;: {<br />
+&nbsp; &nbsp; &nbsp; &quot;commandName&quot;: &quot;Docker&quot;,<br />
+&nbsp; &nbsp; &nbsp; &quot;launchBrowser&quot;: true,<br />
+&nbsp; &nbsp; &nbsp; &quot;launchUrl&quot;: &quot;{Scheme}://{ServiceHost}:{ServicePort}&quot;,<br />
+&nbsp; &nbsp; &nbsp; &quot;environmentVariables&quot;: {<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &quot;ASPNETCORE_HTTPS_PORTS&quot;: &quot;8081&quot;,<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &quot;ASPNETCORE_HTTP_PORTS&quot;: &quot;8080&quot;<br />
+&nbsp; &nbsp; &nbsp; },<br />
+&nbsp; &nbsp; &nbsp; &quot;publishAllPorts&quot;: true,<br />
+&nbsp; &nbsp; &nbsp; &quot;useSSL&quot;: true<br />
+&nbsp; &nbsp; },<br />
+<strong>
+    &nbsp; &nbsp; &quot;IIS&quot;: {<br />
+    &nbsp; &nbsp; &nbsp; &quot;commandName&quot;: &quot;IIS&quot;,<br />
+    &nbsp; &nbsp; &nbsp; &quot;workingDirectory&quot;: &quot;D:\\Development\\AspNetCore.IIS.LocalDev\\AspNetCore-IIS-LocalDev\\src\\AspNetCore.SergDrozdov.IIS.LocalDev.WebUI&quot;,<br />
+    &nbsp; &nbsp; &nbsp; &quot;launchBrowser&quot;: true,<br />
+    &nbsp; &nbsp; &nbsp; &quot;launchUrl&quot;: &quot;http://aspnetcore/&quot;,<br />
+    &nbsp; &nbsp; &nbsp; &quot;environmentVariables&quot;: {<br />
+    &nbsp; &nbsp; &nbsp; &nbsp; &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;<br />
+    &nbsp; &nbsp; &nbsp; }<br />
+    &nbsp; &nbsp; }
+</strong><br />
+&nbsp; },<br />
+<strong>
+    &nbsp; &quot;iisSettings&quot;: {<br />
+    &nbsp; &nbsp; &quot;windowsAuthentication&quot;: false,<br />
+    &nbsp; &nbsp; &quot;anonymousAuthentication&quot;: true,<br />
+    &nbsp; &nbsp; &quot;iis&quot;: {<br />
+    &nbsp; &nbsp; &nbsp; &quot;applicationUrl&quot;: &quot;http://aspnetcore/&quot;,<br />
+    &nbsp; &nbsp; &nbsp; &quot;sslPort&quot;: 0<br />
+    &nbsp; &nbsp; }<br />
+    &nbsp; }
+</strong><br />
+}</code>
+</p>
+
+    <strong>Edit Project File (.csproj)</strong>
+    <p>
+        Add the following targets to your <code>.csproj</code> file to create and remove <code>app_offline.htm</code> during build. This ensures IIS can overwrite files without locking issues.
+    </p>
+    <p>
+<code>
+&lt;Target Name=&quot;CreateAppOffline&quot; BeforeTargets=&quot;Build&quot;&gt;<br />
+&nbsp; &nbsp; &lt;ItemGroup&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;AppOfflineFile Include=&quot;D:\Development\AspNetCore.IIS.LocalDev\AspNetCore-IIS-LocalDev\src\AspNetCore.SergDrozdov.IIS.LocalDev.WebUI\app_offline.htm&quot; /&gt;<br />
+&nbsp; &nbsp; &lt;/ItemGroup&gt;<br />
+&nbsp; &nbsp; &lt;WriteLinesToFile File=&quot;&commat;(AppOfflineFile)&quot; Lines=&quot;The application is offline for maintenance.&quot; Overwrite=&quot;true&quot; /&gt;<br />
+&lt;/Target&gt;<br />
+<br />
+&lt;Target Name=&quot;RemoveAppOffline&quot; AfterTargets=&quot;Build&quot;&gt;<br />
+&nbsp; &nbsp; &lt;ItemGroup&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;AppOfflineFile Include=&quot;D:\Development\AspNetCore.IIS.LocalDev\AspNetCore-IIS-LocalDev\src\AspNetCore.SergDrozdov.IIS.LocalDev.WebUI\app_offline.htm&quot; /&gt;<br />
+&nbsp; &nbsp; &lt;/ItemGroup&gt;<br />
+&nbsp; &nbsp; &lt;Delete Files=&quot;&commat;(AppOfflineFile)&quot; /&gt;<br />
+&lt;/Target&gt;</code>
+    </p>
+
+    <h2>🌐 Edit code and see changes instantly</h2>
+    <ol>
+        <li>Open the solution in Visual Studio.</li>
+        <li>Make changes to your code.</li>
+        <li>Build the project (Ctrl+Shift+B).</li>
+        <li>Open your browser to <code>http://aspnetcore/</code> (or refresh if already open).</li>
+        <li>See your updates!</li>
+    </ol>
+
+    <p>
+        💎 Ideal for backend developers who work with real IIS environments and want faster local iteration.
+    </p>
+
+    <p>
+        Created to make IIS-based development smoother and more enjoyable.<br />
+        Now I’m excited to start new projects and experiments — without unnecessary technical barriers, just pure programming joy.
+    </p>
+    <p>
+        Happy coding!
+    </p>
+
+    <h2>📦 Source code</h2>
+    <p>
+        👉 GitHub: <a href="https://github.com/sergdrozdov/AspNetCore-IIS-LocalDev">AspNetCore-IIS-LocalDev</a>
+    </p>
+
+    &bull; &bull; &bull;<br />
+    <strong>👨‍💻 Author:</strong> <a href="https://sd.blackball.lv/en">Sergey Drozdov</a><br />
+
+    <p align="center">
+        <sub>Built with &#128420; by Sergey Drozdov</sub>
+    </p>
+</div>
