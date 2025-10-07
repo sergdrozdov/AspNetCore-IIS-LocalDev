@@ -59,9 +59,10 @@ Detailed instructions below.
 7. Open Application Pools in IIS Manager.
    - Right-click your app's application pool and select **Basic Settings**.
    - Configure the application pool to use **No Managed Code**:
+
 ![Browser showing the app running in IIS](docs/images/application-pool.png)
 
-## Project setup
+## 🛠️ Project setup
 
 ### Create **web.config** or edit existing one
 ```xml
